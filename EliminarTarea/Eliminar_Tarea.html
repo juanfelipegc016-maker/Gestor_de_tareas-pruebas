@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eliminar Tarea</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="eliminar_tarea.css">
+</head>
+<body> <header>
+        <div class="content">
+            <div class="menu container">
+                <a href="../menu_docente.html" class="logo">SAN FRANCISCO DE ASIS</a>
+                <input type="checkbox" id="menu" />
+                <label for="menu">
+                    <img src="../img/menu.png" class="menu-icono" alt="Menú">
+                </label>
+                <nav class="navbar">
+                    <ul>
+                        <li><a href="../menu_docente.html">Inicio</a></li>
+                        <li><a href="../CrearTarea/Crear_Tarea.html">Crear Tarea</a></li>
+                        <li><a href="../EditarTarea/Editar_Tarea.html">Editar Tarea</a></li>
+                        <li><a href="Eliminar_Tarea.html">Eliminar Tarea</a></li>
+                        <li><a href="../index.html">Cerrar Sesión</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="contenedor"> <h1>Eliminar Tarea</h1>
+        <hr>
+
+        <div class="task-details"> <p><strong>Título:</strong> <span id="task-title-display">[Título de la Tarea a Eliminar]</span></p>
+            <p><strong>Fecha Límite:</strong> <span id="task-due-date-display">[Fecha Límite]</span></p>
+            </div>
+
+        <p class="confirmation-message"> ⚠️ ¿Estás seguro de que deseas eliminar esta tarea permanentemente? <br> Esta acción no se puede deshacer.
+        </p>
+
+        <form id="delete-task-form" action="../menu_docente.html"> <input type="hidden" id="task-id" name="taskId" value="123"> <div class="form-actions centered"> <button type="button" class="btn btn-secondary" onclick="window.location.href='../menu_docente.html';">Cancelar</button>
+                <button type="submit" class="btn btn-danger">Confirmar Eliminación</button>
+            </div>
+        </form>
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const params = new URLSearchParams(window.location.search);
+            const taskId = params.get('id');
+            const titleDisplay = document.getElementById('task-title-display');
+            const dueDateDisplay = document.getElementById('task-due-date-display');
+            const taskIdInput = document.getElementById('task-id');
+        
+            if (!taskId) {
+                alert("ID de tarea no especificado.");
+                return;
+            }
+        
+            // Mostrar el ID en el input oculto
+            taskIdInput.value = taskId;
+        
+            // Obtener los detalles de la tarea desde el backend
+            fetch(`../EditarTarea/obtener_tarea.php?id=${taskId}`)
+                .then(res => res.json())
+                .then(data => {
+                    if (data.error) {
+                        alert("Error al obtener la tarea: " + data.error);
+                        return;
+                    }
+                    titleDisplay.textContent = data.titulo;
+                    dueDateDisplay.textContent = data.fecha_limite;
+                })
+                .catch(err => {
+                    console.error("Error al cargar la tarea:", err);
+                    alert("No se pudo cargar la información de la tarea.");
+                });
+        
+            // Manejar el envío del formulario de eliminación
+            const form = document.getElementById('delete-task-form');
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+        
+                const confirmacion = confirm("¿Estás seguro de que deseas eliminar esta tarea?");
+                if (!confirmacion) return;
+        
+                fetch('backend/eliminar_tarea.php', {
+                    method: 'POST',
+                    headers: { 
+                        'Content-Type': 'application/json' 
+                    },
+                    body: JSON.stringify({ id: taskId })
+                })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.success) {
+                        alert("✅ Tarea eliminada correctamente.");
+                        window.location.href = '../menu_docente.html';
+                    } else {
+                        alert("❌ Error al eliminar la tarea: " + data.error);
+                    }
+                })
+                .catch(err => {
+                    console.error("Error al eliminar tarea:", err);
+                    alert("❌ Ocurrió un error en el servidor.");
+                });
+            });
+        });
+        </script>
+        
+
+    </body>
+</html>

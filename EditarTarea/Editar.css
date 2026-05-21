@@ -1,0 +1,25 @@
+/* === EditarTarea/editar_tarea.css === */
+/* Estilos específicos para la página de edición de tareas */
+
+/* Hereda estilos de .contenedor, .task-form (inputs, labels), .btn, etc., desde ../style.css */
+
+/* Ajustes específicos para el layout del formulario de edición si son necesarios */
+.task-form .form-group {
+    margin-bottom: 1.5rem; /* Espacio entre campos del formulario */
+}
+
+/* Puedes añadir más estilos aquí si la página de edición requiere algo único */
+/* Por ejemplo, si un campo específico necesita un ancho diferente SÓLO aquí */
+/* #edit-task-form #algun-campo-especifico { */
+/* width: 50%; */
+/* } */
+
+/* Estilos para los botones de acción del formulario */
+.form-actions {
+    margin-top: 2rem; /* Espacio antes de los botones */
+    text-align: right; /* Botones alineados a la derecha */
+}
+
+.form-actions .btn {
+    margin-left: 0.8rem; /* Espacio entre botones */
+}

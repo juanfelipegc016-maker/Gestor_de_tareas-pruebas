@@ -1,0 +1,21 @@
+# Entorno Virtual de Python
+venv/
+.venv/
+env/
+*.pyc
+__pycache__/
+
+# Archivos específicos del IDE (VS Code)
+.vscode/
+
+# Archivos de sistema operativo
+.DS_Store
+Thumbs.db
+
+# Screenshots de prueba (si no quieres versionarlas)
+error_test_04_screenshot.png
+error_test_10_11_screenshot.png
+
+# Si tienes una carpeta para logs o salidas temporales
+# logs/
+# temp_files/

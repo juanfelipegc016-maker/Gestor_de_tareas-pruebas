@@ -1,0 +1,231 @@
+/* ========================
+   🎯 FORMULARIO CREAR TAREA
+   ======================== */
+
+/* Aplica a todos los elementos: define modelo de caja y transición suave */
+* {
+  box-sizing: border-box; /* Incluye padding y border dentro del ancho/alto */
+  transition: all 0.3s ease-in-out; /* Transiciones suaves para todos los cambios */
+}
+
+/* Estilos del body solo cuando tiene la clase .crear-tarea */
+body.crear-tarea {
+  font-family: 'Segoe UI', sans-serif; /* Fuente principal */
+  margin: 0; /* Elimina márgenes por defecto */
+  background: linear-gradient(to right, #5f4b8b, #48c6ef); /* Fondo degradado */
+}
+
+/* Contenedor del formulario */
+.form-container {
+  background-color: #fff; /* Fondo blanco */
+  padding: 30px; /* Espaciado interno */
+  border-radius: 10px; /* Bordes redondeados */
+  max-width: 600px; /* Ancho máximo */
+  margin: auto; /* Centrado horizontal */
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2); /* Sombra suave */
+  animation: slideIn 0.6s ease-out; /* Animación de entrada */
+}
+
+/* Animación de entrada del formulario */
+@keyframes slideIn {
+  from {
+    opacity: 0; /* Comienza invisible */
+    transform: translateY(30px); /* Desplazado hacia abajo */
+  }
+  to {
+    opacity: 1; /* Termina visible */
+    transform: translateY(0); /* En su posición original */
+  }
+}
+
+/* Título del formulario */
+.form-container h2 {
+  text-align: center; /* Centrado */
+  margin-bottom: 10px; /* Espacio inferior */
+  color: #333; /* Color del texto */
+  font-family: 'Poppins', sans-serif; /* Fuente moderna */
+  font-weight: 600; /* Seminegrita */
+  position: relative; /* Para colocar línea decorativa debajo */
+}
+
+/* Línea decorativa debajo del título */
+.form-container h2::after {
+  content: ""; /* Contenido vacío */
+  position: absolute;
+  width: 60px; /* Largo de la línea */
+  height: 3px; /* Altura de la línea */
+  background-color: #6C3483; /* Color morado */
+  left: 50%; /* Centrado horizontal */
+  transform: translateX(-50%); /* Ajuste fino del centrado */
+  bottom: -8px; /* Ubicado debajo del texto */
+  border-radius: 2px; /* Bordes redondeados */
+}
+
+/* Línea divisoria horizontal */
+hr {
+  border: none; /* Sin borde por defecto */
+  height: 1px; /* Grosor de la línea */
+  background-color: #e0e0e0; /* Color gris claro */
+  margin-top: 0;
+  margin-bottom: 20px; /* Espacio después de la línea */
+}
+
+/* Contenedor de cada grupo del formulario */
+.form-group {
+  margin-bottom: 20px; /* Espacio inferior */
+}
+
+/* Estilos para las etiquetas */
+.form-group label {
+  display: block; /* Ocupa línea completa */
+  font-weight: bold; /* Texto en negrita */
+  color: #555; /* Color oscuro intermedio */
+  margin-bottom: 8px; /* Espacio con el input */
+  font-size: 15px; /* Tamaño de texto */
+  font-family: 'Poppins', sans-serif; /* Fuente consistente */
+}
+
+/* Estilos para los campos de texto, fecha y textarea */
+.form-group input[type="text"],
+.form-group input[type="date"],
+.form-group textarea {
+  width: 100%; /* Ocupan todo el ancho */
+  padding: 12px 15px; /* Espaciado interno */
+  font-size: 15px;
+  border: 1px solid #ccc; /* Borde gris claro */
+  border-radius: 6px; /* Bordes suavemente redondeados */
+  outline: none; /* Quitar contorno por defecto */
+  font-family: 'Poppins', sans-serif; /* Fuente consistente */
+}
+
+/* Estilos del texto placeholder */
+::placeholder {
+  color: #aaa; /* Gris claro */
+  font-style: italic; /* Estilo cursiva */
+}
+
+/* Efecto al enfocar campos */
+.form-group input[type="text"]:focus,
+.form-group input[type="date"]:focus,
+.form-group textarea:focus {
+  border-color: #6C3483; /* Color morado */
+  box-shadow: 0 0 0 3px rgba(108, 52, 131, 0.2); /* Sombra al enfocar */
+  outline: 2px solid #a569bd; /* Contorno morado más claro */
+  outline-offset: 2px; /* Separación del contorno */
+}
+
+/* Focus accesible para todos los campos */
+input:focus,
+textarea:focus,
+button:focus {
+  outline: 2px solid #6C3483; /* Borde morado */
+  outline-offset: 2px; /* Separación del borde */
+}
+
+/* Textarea permite redimensionar solo verticalmente */
+.form-group textarea {
+  resize: vertical;
+  min-height: 80px; /* Altura mínima */
+}
+
+/* Botón para guardar tarea */
+.btn-guardar {
+  background-color: #6C3483; /* Morado oscuro */
+  color: white; /* Texto blanco */
+  padding: 12px 20px; /* Espaciado interno */
+  width: 100%; /* Ancho completo */
+  border: none; /* Sin borde */
+  border-radius: 25px; /* Muy redondeado */
+  font-size: 16px;
+  font-weight: bold; /* Texto en negrita */
+  cursor: pointer; /* Cursor tipo mano */
+  text-transform: uppercase; /* Texto en mayúsculas */
+  font-family: 'Poppins', sans-serif; /* Fuente consistente */
+  margin-top: 10px; /* Espacio arriba del botón */
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1); /* Sombra suave */
+}
+
+/* Efecto hover del botón */
+.btn-guardar:hover {
+  background-color: #5a2d6e; /* Morado más oscuro */
+  transform: scale(1.02); /* Ligera ampliación */
+}
+
+/* Efecto al hacer clic */
+.btn-guardar:active {
+  animation: pulse 0.2s; /* Activar animación de pulso */
+}
+
+/* Estilo al enfocar el botón */
+.btn-guardar:focus {
+  box-shadow: 0 0 0 3px rgba(108, 52, 131, 0.3); /* Sombra accesible */
+  outline: none; /* Sin borde extra */
+}
+
+/* Animación de pulso */
+@keyframes pulse {
+  0% { transform: scale(1); } /* Estado inicial */
+  50% { transform: scale(0.97); } /* Reducción */
+  100% { transform: scale(1); } /* Volver al tamaño original */
+}
+
+/* Alerta de éxito */
+.alerta-exito {
+  background-color: #d4edda; /* Verde suave */
+  color: #155724; /* Verde oscuro */
+  padding: 15px; /* Espaciado interno */
+  border-radius: 8px; /* Bordes redondeados */
+  margin-top: 20px; /* Espacio superior */
+  text-align: center; /* Centrado */
+  font-weight: bold; /* Texto destacado */
+  border: 1px solid #c3e6cb; /* Borde verde claro */
+  animation: fadeIn 0.5s ease-in; /* Animación de entrada */
+}
+
+/* Animación de entrada para alerta */
+@keyframes fadeIn {
+  from {
+    opacity: 0; /* Comienza invisible */
+    transform: translateY(-10px); /* Ligeramente arriba */
+  }
+  to {
+    opacity: 1; /* Termina visible */
+    transform: translateY(0); /* En su posición */
+  }
+}
+
+/* Estilos responsivos para pantallas pequeñas */
+@media (max-width: 480px) {
+  .form-container {
+    padding: 20px; /* Menos espacio interno */
+    border-radius: 8px; /* Bordes menos redondeados */
+  }
+
+  .btn-guardar {
+    font-size: 14px; /* Texto más pequeño */
+    padding: 10px 16px; /* Padding reducido */
+  }
+
+  .form-group label {
+    font-size: 14px; /* Etiquetas más pequeñas */
+  }
+}
+
+/* Estilos específicos para los campos select */
+.form-group select {
+  width: 100%;
+  padding: 12px 15px;
+  font-size: 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  outline: none;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Estilos de foco en los campos select */
+.form-group select:focus {
+  border-color: #6C3483;
+  box-shadow: 0 0 0 3px rgba(108, 52, 131, 0.2);
+  outline: 2px solid #a569bd;
+  outline-offset: 2px;
+}

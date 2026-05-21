@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Tarea</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="editar_tarea.css">
+</head>
+<body> <header>
+        <div class="content">
+            <div class="menu container">
+                <a href="../menu_docente.html" class="logo">SAN FRANCISCO DE ASIS</a>
+                <input type="checkbox" id="menu" />
+                <label for="menu">
+                    <img src="../img/menu.png" class="menu-icono" alt="Menú">
+                </label>
+                <nav class="navbar">
+                    <ul>
+                        <li><a href="../menu_docente.html">Inicio</a></li>
+                        <li><a href="../CrearTarea/Crear_Tarea.html">Crear Tarea</a></li>
+                        <li><a href="Editar_Tarea.html">Editar Tarea</a></li>
+                        <li><a href="../EliminarTarea/Eliminar_Tarea.html">Eliminar Tarea</a></li>
+                        <li><a href="../index.html">Cerrar Sesión</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="contenedor"> <h1>Editar Tarea</h1>
+        <hr> <form id="edit-task-form" class="task-form">
+            <input type="hidden" id="task-id" name="taskId" value="123"> <div class="form-group"> <label for="task-title">Título de la Tarea:</label>
+                <input type="text" id="task-title" name="taskTitle" value="Título Precargado de la Tarea" required>
+            </div>
+
+            <div class="form-group">
+                <label for="task-description">Descripción:</label>
+                <textarea id="task-description" name="taskDescription" rows="4">Descripción precargada de la tarea existente.</textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="task-due-date">Fecha de Vencimiento:</label>
+                <input type="date" id="task-due-date" name="taskDueDate" value="2025-12-31"> </div>
+
+            <div class="form-group">
+                <label for="task-priority">Prioridad:</label>
+                <select id="task-priority" name="taskPriority">
+                    <option value="baja">Baja</option>
+                    <option value="media" selected>Media</option> <option value="alta">Alta</option>
+                </select>
+            </div>
+
+             <div class="form-group">
+                <label for="task-status">Estado:</label>
+                <select id="task-status" name="taskStatus">
+                    <option value="pendiente" selected>Pendiente</option> <option value="en-progreso">En Progreso</option>
+                    <option value="completada">Completada</option>
+                </select>
+            </div>
+
+            <div class="form-actions"> <button type="button" class="btn btn-secondary" onclick="window.location.href='../menu_docente.html';">Cancelar</button>
+                <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+            </div>
+        </form>
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const form = document.getElementById('edit-task-form');
+        
+            // Obtener el ID de la tarea desde la URL (por ejemplo: Editar_Tarea.html?id=123)
+            const params = new URLSearchParams(window.location.search);
+            const taskId = params.get('id');
+            if (!taskId) {
+                alert("ID de tarea no especificado.");
+                return;
+            }
+        
+            // Cargar los datos actuales de la tarea desde el backend
+            fetch(`obtener_tarea.php?id=${taskId}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.error) {
+                        alert("Error al obtener la tarea: " + data.error);
+                        return;
+                    }
+                    document.getElementById('task-id').value = data.id;
+                    document.getElementById('task-title').value = data.titulo;
+                    document.getElementById('task-description').value = data.descripcion;
+                    document.getElementById('task-due-date').value = data.fecha_limite;
+                    document.getElementById('task-priority').value = data.prioridad;
+                    document.getElementById('task-status').value = data.estado;
+                });
+        
+            // Guardar cambios al enviar el formulario
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+        
+                const tareaEditada = {
+                    id: document.getElementById('task-id').value,
+                    titulo: document.getElementById('task-title').value.trim(),
+                    descripcion: document.getElementById('task-description').value.trim(),
+                    fecha_limite: document.getElementById('task-due-date').value,
+                    prioridad: document.getElementById('task-priority').value,
+                    estado: document.getElementById('task-status').value
+                };
+        
+                fetch('actualizar_tarea.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(tareaEditada)
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert("✅ Tarea actualizada correctamente.");
+                        window.location.href = '../menu_docente.html';
+                    } else {
+                        alert("❌ Error al actualizar la tarea: " + data.error);
+                    }
+                })
+                .catch(error => {
+                    console.error("Error en la solicitud:", error);
+                    alert("❌ Ocurrió un error al guardar los cambios.");
+                });
+            });
+        });
+        </script>
+        
+    </body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de tareas - Inicio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="titulo">
+        <img src="img/escudo.png" alt ="escudo">
+        <h1> SAN FRANCISCO DE ASIS</h1>
+    </div>
+
+    <div class="formulario">
+        <h1> Inicio de sesion </h1>
+        <form id="loginForm" onsubmit="return false;">
+            <div class="username">
+                 <input type="email" id="correo" name="correo" required>
+                <label>Correo Electrónico</label>
+            </div>
+            <div class="username">
+                 <input type="password" id="password" name="password" required>
+                <label>Contraseña</label>
+            </div>
+
+            <div class="recordar">Olvide mi contraseña</div>
+
+            <div class="tipo">
+                <label for="tipo">Tipo de usuario:</label>
+                <select id="tipo" name="tipo" required>
+                    <option value="">Seleccione una opción</option>
+                    <option value="estudiante">Estudiante</option>
+                    <option value="docente">Docente</option>
+                </select>
+            </div>
+
+             <div id="mensajeLogin" style="color: red; margin-top: 10px;"></div>
+
+            <input type="submit" value="Iniciar sesion">
+
+            <div class="registrarse">
+                 <a href="#">Registrarse </a>
+            </div>
+        </form>
+    </div>
+
+    <script src="login.js"></script>
+    </body>
+</html>

@@ -1,0 +1,668 @@
+/* =============================================== */
+/* == IMPORTACIONES Y CONFIGURACIONES GLOBALES  == */
+/* =============================================== */
+
+/* --- Importaciones (SIEMPRE AL PRINCIPIO) --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+/* Otras importaciones irían aquí */
+
+/* --- Reset y Box Sizing --- */
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+}
+
+/* --- Estilos Base del Body --- */
+body {
+    /* font-family: montserrat; */ /* Comentado: Poppins es ahora la fuente principal */
+    /* background: linear-gradient(120deg, #6C3483, #58D68D ); */ /* Comentado: Asumiendo que este fondo es SOLO para index.html */
+    /* height: 100vh; */ /* Height 100vh puede causar problemas si el contenido es más largo */
+
+    /* Estilos de body aplicados más adelante (prioritarios por cascada) */
+    font-family: 'Poppins', sans-serif; /* Fuente principal */
+    background: linear-gradient(to right, #5f4b8b, #48c6ef); /* Fondo general para páginas internas */
+    color: #333; /* Color de texto por defecto */
+    line-height: 1.6; /* Altura de línea base */
+    margin: 0; /* Asegurar que no hay margen */
+    padding: 0; /* Asegurar que no hay padding */
+}
+
+/* =============================================== */
+/* == TIPOGRAFÍA GENERAL                       == */
+/* =============================================== */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 600; /* Peso estándar para títulos */
+    color: #333;      /* Color estándar para títulos */
+    margin-bottom: 1rem; /* Espacio debajo de los títulos */
+}
+
+/* Estilo base para h1 (puede ser sobreescrito por selectores más específicos) */
+h1 {
+    font-size: 28px;   /* Tamaño base para h1 */
+    text-align: center;
+    margin-top: 20px;  /* Margen superior general */
+    margin-bottom: 20px; /* Margen inferior general */
+}
+
+h2 { font-size: 24px; margin-top: 30px; color: #2c3e50; text-align: center; }
+h3 { font-size: 20px; margin-top: 30px; color: #2c3e50; text-align: center; }
+h4 { font-size: 18px; margin-top: 30px; color: #2c3e50; text-align: center; }
+
+p {
+    font-family: 'Lato', sans-serif; /* Fuente específica para párrafos */
+    font-size: 18px;
+    line-height: 1.6;
+    text-align: justify; /* Justificar texto en párrafos largos */
+    color: #333;
+    margin-bottom: 1rem; /* Espacio debajo de los párrafos */
+}
+
+a {
+    color: blue; /* Color base para enlaces */
+    text-decoration: none; /* Quitar subrayado por defecto */
+}
+
+a:hover {
+    text-decoration: underline; /* Subrayar al pasar el ratón */
+}
+
+ul {
+    font-family: 'Playfair Display', serif; /* Fuente elegante para listas */
+    font-size: 18px; /* Tamaño consistente */
+    line-height: 1.6;
+    list-style-type: disc;
+    padding-left: 40px; /* Indentación estándar para listas */
+    color: #2c3e50;
+    margin-bottom: 1rem; /* Espacio debajo de las listas */
+}
+
+li {
+    display: list-item;
+    margin-bottom: 10px; /* Espacio entre elementos de lista */
+}
+
+img {
+    display: block; /* Para evitar espacio extra debajo */
+    margin: 20px auto; /* Centrar imágenes por defecto */
+    max-width: 100%; /* Hacer imágenes responsivas */
+    height: auto;   /* Mantener proporción */
+    /* width: auto; */ /* Redundante con max-width/height: auto */
+    /* max-height: 300px; */ /* Quitado: Limitar altura puede distorsionar, mejor limitar max-width */
+}
+
+
+/* =============================================== */
+/* == LAYOUT Y CONTENEDORES                    == */
+/* =============================================== */
+
+/* Contenedor simple (ancho completo, centrado de margen) */
+.container {
+    max-width: 1200px;
+    margin: 0 auto; /* Centrar horizontalmente */
+    padding-left: 15px; /* Espacio lateral pequeño */
+    padding-right: 15px;
+}
+
+/* Contenedor principal para contenido interno (centrado, con fondo, sombra) */
+.contenedor {
+    max-width: 900px;
+    margin: 0 auto; /* Centrado con margen superior/inferior */
+    padding: 20px;
+    background: whitesmoke;
+    border-radius: 12px;
+    box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.1);
+    /* width: 60%; */ /* Quitado: Usar max-width es más flexible */
+    /* text-align: center; */ /* Quitado: El contenido interno manejará su alineación */
+}
+
+.contenedor h1 {
+     font-family: 'Poppins', sans-serif;
+     font-size: 28px;
+     font-weight: 600;
+     text-align: center;
+     margin-bottom: 30px; /* Más espacio después del título */
+     color: #333;
+}
+
+/* Contenedor para la barra de menú/navegación superior */
+.content {
+    min-height: 80px; /* O la altura que necesites para tu menú */
+    background: linear-gradient(
+        90deg,
+        rgba(203,18,133,1)0%, /* Color Rosa/Morado */
+        rgba(80,49,145,1)70%  /* Color Morado Oscuro */
+    );
+    padding-left: 15px; /* Añadir padding para que el contenido no pegue a los bordes */
+    padding-right: 15px;
+}
+
+/* Contenedor de imágenes (ejemplo, ajustar según necesidad) */
+.contenedor-imagenes {
+    display: flex;
+    width: 100%; /* Ocupa todo el ancho disponible */
+    /* height: calc(100vh - 80px); */ /* Calcular altura puede ser complejo, revisar uso */
+    position: relative;
+    gap: 10px; /* Espacio entre imágenes si hay varias */
+    justify-content: center; /* Centrar imágenes si el contenedor es más ancho */
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.imagen-lateral {
+   display: none; /* Oculto por defecto, quizás para mostrar en pantallas grandes */
+}
+
+
+/* =============================================== */
+/* == COMPONENTES                              == */
+/* =============================================== */
+
+/* --- Cabecera / Título Principal con Logo --- */
+.titulo {
+    font-family: 'Arial', sans-serif; /* Fuente específica para este título */
+    font-size: 24px; /* Tamaño ajustado */
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    margin-top: 20px;
+}
+
+.titulo img {
+    width: 60px;
+    height: auto;
+   ; /* Mejor alineación con el texto */
+}
+
+.titulo h1 {
+    font-size: 24px;
+    margin: 0 ;
+    display: inline-block;
+    vertical-align: middle; /* Resetear margen si viene de h1 general */
+     /* Heredar tamaño de .titulo */
+
+}
+
+h1 {
+    text-align: center;
+}
+
+/* --- Menú / Navegación --- */
+.menu {
+    /* position: absolute; */ /* Posición absoluta puede ser problemática, considerar 'sticky' o 'fixed' si es necesario */
+    position: relative; /* Mejor para el flujo normal */
+    top: 0; /* Ajustar si se usa absolute/fixed/sticky */
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0; /* Padding vertical dentro de .content */
+    z-index: 100; /* Asegurar que esté por encima de otro contenido si es fixed/sticky */
+}
+
+.logo {
+    display: flex; /* Usar flex para alinear imagen y texto */
+    align-items: center;
+    gap: 10px; /* Espacio entre imagen y texto */
+    font-size: 25px; /* Tamaño del texto del logo */
+    color: #ffffff; /* Color del texto del logo */
+    text-transform: uppercase;
+    font-weight: bold;
+    text-decoration: none; /* Asegurar que no hay subrayado */
+}
+
+.logo-img {
+    width: 40px;
+    height: 40px;
+    margin: 0; /* Resetear margen de la imagen */
+}
+
+.menu .navbar ul {
+    list-style: none; /* Quitar puntos de la lista */
+    padding: 0; /* Quitar padding por defecto de ul */
+    margin: 0; /* Quitar margen por defecto de ul */
+    font-family: 'Poppins', sans-serif; /* Asegurar fuente Poppins */
+}
+
+.menu .navbar ul li {
+    position: relative; /* Para posibles submenús */
+    float: left; /* Alinear elementos horizontalmente */
+    margin: 0; /* Resetear margen */
+}
+
+.menu .navbar ul li a {
+    font-size: 18px;
+    padding: 20px; /* Espacio alrededor del texto del enlace */
+    color: #dedede; /* Color claro para enlaces */
+    display: block;
+    font-weight: bold;
+    text-decoration: none; /* Quitar subrayado */
+}
+
+.menu .navbar ul li a:hover {
+    color: #ffffff; /* Blanco al pasar el ratón */
+    background-color: rgba(255, 255, 255, 0.1); /* Ligero fondo al pasar el ratón */
+}
+
+/* --- Hamburguesa para Menú Móvil --- */
+#menu { /* Checkbox oculto para controlar el menú */
+    display: none;
+}
+
+.menu-icono { /* Imagen del icono hamburguesa */
+    width: 25px;
+    height: auto;
+    margin: 0; /* Resetear margen */
+}
+
+.menu label { /* El label que activa el checkbox */
+    cursor: pointer;
+    display: none; /* Oculto en escritorio */
+    padding: 10px; /* Área clickeable */
+}
+
+
+/* --- Formularios --- */
+
+/* Formulario Específico de Login (.formulario) */
+.formulario {
+    position: relative; /* O `static` si no necesita posicionamiento especial */
+    margin: 40px auto; /* Centrado, similar a .contenedor */
+    /* top: 0; */ /* Innecesario si margin es auto */
+    width: 400px; /* Ancho fijo para el form de login */
+    background: white;
+    border-radius: 10px;
+    padding: 40px; /* Más padding interno */
+    box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.1); /* Sombra similar a .contenedor */
+}
+
+.formulario h1 {
+    margin: 0 0 30px 0; /* Solo margen inferior */
+    text-align: center;
+    padding-bottom: 20px; /* Espacio antes de la línea */
+    border-bottom: 1px solid silver;
+    font-size: 24px; /* Tamaño específico para este h1 */
+    font-family: 'Poppins', sans-serif; /* Asegurar fuente */
+}
+
+.formulario form {
+    padding: 0; /* Quitar padding extra si .formulario ya lo tiene */
+    box-sizing: border-box;
+}
+
+/* Estilo 'flotante' para campos de username/password en login */
+.username {
+    position: relative;
+    margin: 25px 0; /* Espacio vertical */
+    /* padding-bottom: 10px; */ /* Quitado, el margen es suficiente */
+    /* display: flex; */ /* No necesario si es solo input y label */
+    /* flex-direction: column; */
+}
+
+.username input { /* Aplicar solo a input dentro de .username */
+    width: 100%;
+    padding: 10px 5px; /* Padding vertical y un poco horizontal */
+    height: 40px; /* Altura fija */
+    font-size: 16px;
+    border: none; /* Sin borde */
+    border-bottom: 2px solid #adadad; /* Solo línea inferior */
+    background: none; /* Sin fondo */
+    outline: none; /* Sin outline al hacer focus */
+    position: relative; /* Para z-index si es necesario */
+    z-index: 1;
+}
+
+.username label {
+    position: absolute;
+    top: 10px; /* Alineado con el input */
+    left: 5px;
+    color: #adadad; /* Color grisáceo */
+    font-size: 16px;
+    pointer-events: none; /* Para poder hacer click 'a través' de la etiqueta */
+    transition: .3s ease all; /* Transición suave */
+    z-index: 0; /* Detrás del input */
+    /* transform: translateY(-50%); */ /* Quitado, ajustar top directamente */
+    font-family: 'Poppins', sans-serif; /* Asegurar fuente */
+    font-weight: 300; /* Fuente ligera para placeholder */
+    margin: 0; /* Resetear margen */
+}
+
+/* Efecto al hacer focus o al llenar el input */
+.username input:focus ~ label,
+.username input:valid ~ label { /* :valid asume que el input es 'required' */
+    top: -15px; /* Mover la etiqueta hacia arriba */
+    font-size: 12px; /* Hacer la etiqueta más pequeña */
+    color: #6C3483; /* Cambiar color */
+}
+
+.username input:focus {
+    border-bottom-color: #6C3483; /* Cambiar color de la línea */
+}
+
+/* Línea animada (opcional, requiere span vacío en HTML que no está) */
+/* .username span::before{
+    content: '';
+    position: absolute;
+    top: 40px;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background: #6C3483;
+    transition: .5s;
+}
+.username input:focus ~ span::before{
+    width: 100%;
+} */
+
+/* Select de tipo de usuario en login */
+.tipo { /* Renombrado de .user-type para consistencia con HTML */
+    margin: 20px 0;
+}
+.tipo label {
+    font-size: 16px;
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #333;
+}
+.tipo select {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 5px;
+    border: 1px solid #adadad;
+    background-color: #fff;
+    font-family: 'Poppins', sans-serif;
+}
+.tipo select:focus {
+    border-color: #6C3483;
+    box-shadow: 0 0 0 3px rgba(108, 52, 131, 0.2);
+    outline: none;
+}
+
+/* Enlaces dentro del formulario de login */
+.recordar {
+    margin: 15px 0 20px 5px; /* Ajustar margen */
+    font-size: 14px; /* Más pequeño */
+    color: blue;
+    cursor: pointer;
+    text-align: left; /* Alinear a la izquierda */
+}
+.recordar:hover {
+    text-decoration: underline;
+}
+
+.registrarse {
+    margin: 30px 0 10px 0; /* Ajustar margen */
+    text-align: center;
+    font-size: 16px;
+    color: black; /* Color del texto */
+}
+.registrarse a { /* Estilo específico para el enlace dentro de .registrarse */
+    color: blue;
+    text-decoration: none;
+    font-weight: bold;
+}
+.registrarse a:hover {
+    text-decoration: underline;
+}
+
+/* Botón Submit Específico del Formulario de Login */
+.formulario input[type="submit"] { /* Selector más específico */
+    width: 100%;
+    height: 50px;
+    border: 1px solid #6C3483; /* Borde inicial morado */
+    background: #6C3483; /* Fondo morado */
+    border-radius: 25px; /* Muy redondeado */
+    font-size: 18px;
+    color: white;
+    cursor: pointer;
+    transition: .3s ease; /* Transición suave */
+    margin-top: 20px;
+    font-weight: bold;
+    font-family: 'Poppins', sans-serif;
+}
+.formulario input[type="submit"]:hover {
+    background: #5a2d6e; /* Morado más oscuro al pasar */
+    border-color: #5a2d6e;
+}
+
+
+/* Formulario General para Tareas (.task-form) */
+.task-form {
+    margin-top: 20px; /* Example style: Add margin to the top */
+}
+    /* Puede añadir un margen superior si es necesario */
+    /* margin-top: 2rem; */
+
+
+.task-form label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: #333;
+    font-size: 16px;
+}
+
+.task-form input[type="text"],
+.task-form input[type="date"],
+.task-form textarea,
+.task-form select {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 16px;
+    border: 1px solid #adadad; /* Borde gris */
+    border-radius: 5px;       /* Bordes redondeados */
+    background-color: #fff;   /* Fondo blanco */
+    box-sizing: border-box;   /* Asegurar padding correcto */
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    font-family: 'Poppins', sans-serif; /* Heredar fuente */
+}
+
+.task-form input[type="text"]:focus,
+.task-form input[type="date"]:focus,
+.task-form textarea:focus,
+.task-form select:focus {
+    border-color: #6C3483; /* Color morado principal al enfocar */
+    box-shadow: 0 0 0 3px rgba(108, 52, 131, 0.2); /* Sombra suave al enfocar */
+    outline: none; /* Quitar el outline por defecto */
+}
+
+.task-form textarea {
+    min-height: 120px; /* Altura mínima para descripción */
+    resize: vertical;  /* Permitir redimensionar verticalmente */
+}
+
+
+/* --- Botones Genéricos (.btn) --- */
+.btn {
+    display: inline-block; /* Comportamiento de bloque pero en línea */
+    padding: 10px 25px;
+    border: none;
+    border-radius: 25px; /* Redondeado similar al submit de login */
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    text-transform: uppercase; /* MAYÚSCULAS */
+    transition: background-color 0.3s ease, transform 0.1s ease;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    vertical-align: middle; /* Alinear si está junto a otros elementos inline */
+}
+
+.btn:active {
+    transform: scale(0.98); /* Efecto click */
+}
+
+/* Botón Primario (Guardar, Crear, etc.) */
+.btn-primary {
+    background-color: #6C3483; /* Morado principal */
+    color: white;
+    border: 1px solid #6C3483;
+}
+.btn-primary:hover {
+    background-color: #5a2d6e;
+    border-color: #5a2d6e;
+}
+
+/* Botón Secundario (Cancelar, Atrás) */
+.btn-secondary {
+    background-color: #6c757d; /* Gris */
+    color: white;
+    border: 1px solid #6c757d;
+}
+.btn-secondary:hover {
+    background-color: #5a6268;
+    border-color: #5a6268;
+}
+
+/* Botón Peligro (Eliminar) */
+.btn-danger {
+    background-color: #dc3545; /* Rojo */
+    color: white;
+    border: 1px solid #dc3545;
+}
+.btn-danger:hover {
+    background-color: #c82333;
+    border-color: #c82333;
+}
+
+
+/* --- Tarjetas --- */
+.tarjeta {
+    background: #f8e1ff; /* Lila claro (última definición) */
+    /* background: #D8BFD8; */ /* Lila más oscuro (comentado) */
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Sombra suavizada */
+    margin-bottom: 20px;
+}
+
+
+/* =============================================== */
+/* == MEDIA QUERIES (Responsividad)            == */
+/* =============================================== */
+
+@media (max-width: 999px) { /* Estilos para pantallas más pequeñas */
+
+    .content {
+        min-height: 70px; /* Altura menor para el menú en móvil */
+    }
+
+    .menu {
+        top: 0;
+        padding: 15px; /* Ajustar padding del menú */
+        /* position: sticky; */ /* Considerar menú fijo en móvil */
+        /* background-color: rgba(80,49,145,1); */ /* Fondo sólido en móvil si es sticky/fixed */
+    }
+
+    .menu label { /* Mostrar el icono hamburguesa */
+        display: initial;
+        position: absolute; /* Posicionar el icono */
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 101; /* Encima de otros elementos del menú */
+    }
+
+    .menu .navbar {
+        position: absolute; /* Menú desplegable */
+        top: 100%; /* Justo debajo del .content o .menu */
+        left: 0;
+        right: 0;
+        background: linear-gradient( /* Mismo fondo que .content */
+            90deg,
+            rgba(203,18,133,1)0%,
+            rgba(80,49,145,1)70%
+        );
+         /* background-color: rgba(80,49,145,1); */ /* O un fondo sólido */
+        display: none; /* Oculto por defecto */
+        border-top: 1px solid rgba(255,255,255,0.2); /* Línea separadora */
+    }
+
+    .menu .navbar ul li {
+        width: 100%; /* Ocupar todo el ancho */
+        float: none; /* Quitar float */
+        text-align: center; /* Centrar texto */
+        border-bottom: 1px solid rgba(255,255,255,0.1); /* Separador entre items */
+    }
+     .menu .navbar ul li:last-child {
+         border-bottom: none; /* Quitar borde del último elemento */
+     }
+
+    .menu .navbar ul li a {
+        padding: 15px; /* Ajustar padding de enlaces */
+    }
+
+    #menu:checked ~ .navbar { /* Mostrar menú al activar el checkbox */
+        display: block;
+    }
+
+    /* Ajustar contenedores en móvil */
+    .contenedor {
+        max-width: 95%; /* Más ancho en pantallas pequeñas */
+        padding: 20px; /* Menos padding */
+        margin-top: 20px;
+        margin-bottom: 20px;
+    }
+    .formulario {
+        width: 90%; /* Hacer formulario de login más responsivo */
+        padding: 25px;
+    }
+
+    /* Ajustar tipografía en móvil si es necesario */
+    h1 { font-size: 24px; }
+    h2 { font-size: 20px; }
+    p { font-size: 16px; }
+    ul { font-size: 16px; padding-left: 25px; }
+
+} /* Fin de @media (max-width: 999px) */
+
+
+/* Puedes añadir más media queries para otros tamaños de pantalla aquí */
+/* ej: @media (max-width: 768px) { ... } */
+/* ej: @media (max-width: 480px) { ... } */
+
+
+.timeline {
+    position: relative;
+    margin: 20px 0;
+    padding-left: 40px;
+    border-left: 3px solid #6c5ce7;
+  }
+  
+  .timeline-item {
+    margin-bottom: 30px;
+    position: relative;
+  }
+  
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -10px;
+    top: 5px;
+    width: 15px;
+    height: 15px;
+    background-color: #6c5ce7;
+    border-radius: 50%;
+    border: 2px solid white;
+  }
+  
+  .timeline-date {
+    font-weight: bold;
+    color: #6c5ce7;
+    margin-bottom: 5px;
+    padding-left: 20px;
+  }
+  
+  .timeline-content {
+    background: #f3f3f3;
+    padding: 10px 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  }  

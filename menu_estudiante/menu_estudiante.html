@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Gestor de Tareas - Estudiante</title>
+        <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="menu_estudiante.css">
+        </head>
+    <style>
+        /* Estilos para la página del estudiante */
+        main.contenedor {
+            margin-top: 20px; /* Menos margen superior si el header ya ocupa espacio */
+        }
+
+        h2 {
+            text-align: left; /* Alinear subtítulos a la izquierda */
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+
+        /* Contenedor de la barra de progreso */
+        .progress-section {
+            margin-bottom: 30px;
+        }
+
+        .progress-container {
+            width: 100%;
+            background-color: #e0e0e0; /* Fondo gris claro */
+            border-radius: 10px;
+            overflow: hidden; /* Asegura que la barra interna no se salga */
+            height: 25px; /* Altura de la barra */
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%; /* Inicia en 0, se actualiza con JS */
+            background: linear-gradient(90deg, #48c6ef, #6f86d6); /* Azul degradado */
+            border-radius: 10px 0 0 10px; /* Redondear solo lado izquierdo */
+            transition: width 0.5s ease-in-out; /* Animación suave */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        #progress-text {
+            display: block; /* Para que ocupe su línea */
+            text-align: center;
+            margin-top: 8px;
+            font-size: 14px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        /* Contenedor de la lista de tareas */
+        #task-list-container {
+            margin-top: 20px;
+        }
+
+        /* Estilo para cada item de tarea */
+        .task-item {
+            background-color: #ffffff; /* Fondo blanco para cada tarea */
+            border: 1px solid #e0e0e0;
+            border-left: 5px solid #6C3483; /* Borde izquierdo morado */
+            border-radius: 8px;
+            padding: 15px 20px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start; /* Alinear al inicio verticalmente */
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: opacity 0.5s ease, transform 0.3s ease;
+        }
+
+        .task-item.fade-out { /* Clase para animar salida */
+             opacity: 0;
+             transform: scale(0.95);
+        }
+
+        .task-content {
+            flex-grow: 1; /* Ocupa el espacio disponible */
+            margin-right: 15px;
+        }
+
+        .task-content h3 { /* Título de la tarea */
+            margin: 0 0 5px 0;
+            font-size: 18px;
+            color: #333;
+            font-weight: 600;
+            text-align: left; /* Alinear a la izquierda */
+        }
+
+        .task-content p { /* Descripción */
+            margin: 0 0 8px 0;
+            font-size: 15px;
+            color: #555;
+            text-align: left; /* Alinear a la izquierda */
+            font-family: 'Poppins', sans-serif; /* Usar fuente principal */
+        }
+
+        .task-meta { /* Fecha límite */
+            font-size: 13px;
+            color: #888;
+        }
+
+        .task-actions {
+            display: flex;
+            align-items: center;
+            margin-left: 10px; /* Espacio entre contenido y checkbox */
+        }
+
+        .task-actions label {
+            font-size: 14px;
+            color: #333;
+            margin-right: 8px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .task-actions input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: #6C3483; /* Color del check */
+        }
+
+        /* Mensaje si no hay tareas */
+        .no-tasks {
+            text-align: center;
+            color: #888;
+            padding: 20px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="content">
+            <div class="menu container">
+                <a href="menu_estudiante.html" class="logo">SAN FRANCISCO DE ASIS</a>
+                <input type="checkbox" id="menu" />
+                <label for="menu">
+                    <img src="img/menu.png" class="menu-icono" alt="Menú"> </label>
+                <nav class="navbar">
+                    <ul>
+                        <li><a href="menu_estudiante.html">Mis Tareas</a></li>
+                        <li><a href="index.html">Cerrar Sesión</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="contenedor">
+        <h1>Mis Tareas Pendientes</h1>
+        <hr>
+
+        <div class="progress-section">
+            <h2>Progreso General</h2>
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <span id="progress-text">Calculando progreso...</span>
+        </div>
+
+        <div class="task-list-section">
+            <h2>Tareas Asignadas</h2>
+            <div id="task-list-container">
+                </div>
+        </div>
+
+    </main>
+
+    <script>
+        // Elementos del DOM
+        const taskListContainer = document.getElementById('task-list-container');
+        const progressBar = document.getElementById('progressBar');
+        const progressText = document.getElementById('progress-text');
+
+        // Función para marcar una tarea como completada
+        function completeTask(taskId) {
+            console.log(`Intentando completar tarea con ID: ${taskId}`); // Log para depuración
+            try {
+                let tareas = JSON.parse(localStorage.getItem('tareas')) || [];
+                let taskUpdated = false;
+
+                // Buscar la tarea y marcarla como completada
+                tareas = tareas.map(task => {
+                    // Comparar como número o string según cómo se guarde el ID
+                    if (task.id == taskId) {
+                        console.log(`Tarea encontrada: ${task.titulo}`);
+                        task.completada = true;
+                        taskUpdated = true;
+                    }
+                    return task;
+                });
+
+                if (taskUpdated) {
+                    // Guardar el array actualizado en LocalStorage
+                    localStorage.setItem('tareas', JSON.stringify(tareas));
+                    console.log('Tareas actualizadas en LocalStorage.');
+                    // Volver a cargar la lista y la barra de progreso
+                    loadTasks();
+                } else {
+                     console.warn(`No se encontró la tarea con ID: ${taskId}`);
+                }
+            } catch (error) {
+                console.error("Error al procesar tareas desde LocalStorage:", error);
+            }
+        }
+
+        // Función para cargar y mostrar las tareas pendientes y actualizar progreso
+        function loadTasks() {
+            console.log('Cargando tareas...'); // Log para depuración
+            try {
+                const tareas = JSON.parse(localStorage.getItem('tareas')) || [];
+                let totalTasks = tareas.length;
+                let completedTasks = tareas.filter(task => task.completada).length;
+                let pendingTasks = tareas.filter(task => !task.completada);
+
+                // Limpiar contenedor de tareas
+                taskListContainer.innerHTML = '';
+
+                // Mostrar tareas pendientes
+                if (pendingTasks.length === 0) {
+                    taskListContainer.innerHTML = '<p class="no-tasks">¡Felicidades! No tienes tareas pendientes.</p>';
+                } else {
+                    pendingTasks.forEach(task => {
+                        const taskItem = document.createElement('div');
+                        taskItem.classList.add('task-item');
+                        // Añadir ID al elemento para posible animación
+                        taskItem.setAttribute('id', `task-${task.id}`);
+
+                        taskItem.innerHTML = `
+                            <div class="task-content">
+                                <h3>${escapeHTML(task.titulo)}</h3>
+                                <p>${escapeHTML(task.descripcion)}</p>
+                                <div class="task-meta">
+                                    Fecha Límite: ${task.fecha ? new Date(task.fecha + 'T00:00:00').toLocaleDateString() : 'No especificada'}
+                                </div>
+                            </div>
+                            <div class="task-actions">
+                                <label for="task-checkbox-${task.id}">Completar:</label>
+                                <input type="checkbox" id="task-checkbox-${task.id}" data-task-id="${task.id}">
+                            </div>
+                        `;
+
+                        // Añadir event listener al checkbox
+                        const checkbox = taskItem.querySelector(`#task-checkbox-${task.id}`);
+                        checkbox.addEventListener('change', function() {
+                            if (this.checked) {
+                                // Añadir clase para animar la desaparición
+                                taskItem.classList.add('fade-out');
+                                // Esperar a que termine la animación antes de recargar
+                                setTimeout(() => {
+                                    completeTask(this.dataset.taskId);
+                                }, 500); // 500ms = duración de la transición en CSS
+                            }
+                        });
+
+                        taskListContainer.appendChild(taskItem);
+                    });
+                }
+
+                // Actualizar barra de progreso
+                updateProgressBar(completedTasks, totalTasks);
+
+            } catch (error) {
+                console.error("Error al cargar tareas desde LocalStorage:", error);
+                taskListContainer.innerHTML = '<p class="no-tasks" style="color: red;">Error al cargar las tareas.</p>';
+                updateProgressBar(0, 0); // Resetear barra en caso de error
+            }
+        }
+
+        // Función para actualizar la barra de progreso
+        function updateProgressBar(completed, total) {
+            const percent = total === 0 ? 0 : (completed / total) * 100;
+            progressBar.style.width = `${percent}%`;
+            progressText.textContent = `${completed} / ${total} Tareas Completadas (${Math.round(percent)}%)`;
+             // Añadir texto dentro de la barra si hay espacio
+             if (percent > 10) {
+                 progressBar.textContent = `${Math.round(percent)}%`;
+             } else {
+                 progressBar.textContent = '';
+             }
+            console.log(`Progreso actualizado: ${completed}/${total} (${percent}%)`);
+        }
+
+        // Función simple para escapar HTML y prevenir XSS básico
+        function escapeHTML(str) {
+           const div = document.createElement('div');
+           div.appendChild(document.createTextNode(str));
+           return div.innerHTML;
+        }
+
+
+        // Cargar las tareas cuando la página esté lista
+        document.addEventListener('DOMContentLoaded', loadTasks);
+
+    </script>
+
+</body>
+</html>

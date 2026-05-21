@@ -1,0 +1,224 @@
+/* =============================================== */
+/* ==   ESTILOS PÁGINA ESTUDIANTE             == */
+/* =============================================== */
+
+/* --- Estilos Generales de la Página --- */
+body {
+    /* Fondo suave y consistente con otras páginas internas */
+    background-color: #f8f9fa;
+    /* Podrías usar un degradado muy sutil si prefieres: */
+    /* background: linear-gradient(180deg, #f8f9fa 0%, #e9ecef 100%); */
+    font-family: 'Poppins', sans-serif; /* Asegurar fuente principal */
+}
+
+/* Ajustar contenedor principal si es necesario */
+main.contenedor {
+    margin-top: 30px; /* Espacio después del header */
+    margin-bottom: 40px; /* Espacio al final */
+    padding: 35px; /* Un poco más de padding */
+    background-color: #ffffff; /* Fondo blanco para el área de contenido */
+    border-radius: 15px; /* Bordes más redondeados */
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08); /* Sombra más pronunciada */
+}
+
+/* Título principal de la página */
+main.contenedor h1 {
+    color: #343a40; /* Color de título oscuro */
+    font-weight: 700; /* Más peso */
+    margin-bottom: 15px; /* Ajustar espacio inferior */
+}
+
+/* Línea separadora */
+main.contenedor hr {
+    border: none;
+    height: 1px;
+    background-color: #e0e0e0;
+    margin-top: 0;
+    margin-bottom: 35px; /* Más espacio después */
+}
+
+/* Subtítulos de sección (Progreso, Tareas) */
+main.contenedor h2 {
+    font-size: 20px; /* Ligeramente más pequeño */
+    color: #495057; /* Color gris oscuro */
+    margin-bottom: 15px;
+    padding-bottom: 5px;
+    border-bottom: 2px solid #dee2e6; /* Línea sutil debajo */
+    text-align: left; /* Asegurar alineación */
+    font-weight: 600;
+}
+
+/* --- Sección de Progreso --- */
+.progress-section {
+    margin-bottom: 40px; /* Buen espacio antes de las tareas */
+}
+
+.progress-container {
+    background-color: #e9ecef; /* Fondo ligeramente más oscuro */
+    border-radius: 12px;
+    overflow: hidden;
+    height: 28px; /* Un poco más alta */
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%; /* JS actualiza esto */
+    /* Degradado azul vibrante para progreso */
+    background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
+    border-radius: 12px; /* Redondeado completo */
+    transition: width 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55); /* Transición con rebote */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2); /* Sombra al texto */
+}
+
+#progress-text {
+    display: block;
+    text-align: center;
+    margin-top: 10px;
+    font-size: 15px;
+    color: #6c757d; /* Color gris */
+    font-weight: 500;
+}
+
+/* --- Sección Lista de Tareas --- */
+#task-list-container {
+    margin-top: 25px;
+}
+
+/* Items individuales de tarea */
+.task-item {
+    background-color: #ffffff;
+    border: 1px solid #e9ecef; /* Borde muy sutil */
+    border-left: 6px solid #6C3483; /* Borde morado principal */
+    border-radius: 10px;
+    padding: 20px 25px;
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center; /* Centrar verticalmente */
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06);
+    transition: all 0.3s ease; /* Transición general para hover */
+}
+
+.task-item:hover {
+    transform: translateY(-3px); /* Levitar ligeramente */
+    box-shadow: 0 6px B12px rgba(0, 0, 0, 0.09);
+    border-left-color: #5a2d6e; /* Oscurecer borde al pasar */
+}
+
+/* Animación de salida */
+.task-item.fade-out {
+    opacity: 0;
+    transform: translateX(30px) scale(0.98); /* Mover a la derecha y encoger */
+    transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+}
+
+/* Contenido de la tarea (izquierda) */
+.task-content {
+    flex-grow: 1;
+    margin-right: 20px;
+}
+
+.task-content h3 {
+    margin: 0 0 8px 0;
+    font-size: 19px;
+    color: #212529; /* Negro suave */
+    font-weight: 600;
+    text-align: left;
+}
+
+.task-content p {
+    margin: 0 0 10px 0;
+    font-size: 15px;
+    color: #495057; /* Gris oscuro */
+    line-height: 1.5;
+    text-align: left;
+    font-family: 'Poppins', sans-serif;
+}
+
+.task-meta { /* Fecha límite */
+    font-size: 13px;
+    color: #868e96; /* Gris claro */
+    font-weight: 500;
+}
+
+/* Acciones de la tarea (derecha - checkbox) */
+.task-actions {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0; /* Evitar que se encoja */
+    margin-left: 15px;
+}
+
+.task-actions label {
+    font-size: 14px;
+    color: #495057;
+    margin-right: 10px;
+    cursor: pointer;
+    font-weight: 500;
+    white-space: nowrap; /* Evitar que "Completar:" se parta */
+}
+
+.task-actions input[type="checkbox"] {
+    width: 22px; /* Ligeramente más grande */
+    height: 22px;
+    cursor: pointer;
+    accent-color: #6C3483; /* Color principal para el check */
+    /* Estilos adicionales para navegadores que no soportan accent-color */
+    border: 1px solid #adb5bd;
+    border-radius: 4px;
+    vertical-align: middle; /* Alinear con el texto si es necesario */
+}
+.task-actions input[type="checkbox"]:checked {
+    background-color: #6C3483; /* Cambiar fondo al marcar */
+    border-color: #5a2d6e; /* Cambiar color del borde */
+}
+.task-actions input[type="checkbox"]:hover {
+     box-shadow: 0 0 5px rgba(108, 52, 131, 0.3); /* Sombra al pasar */
+}
+
+
+/* Mensaje si no hay tareas pendientes */
+.no-tasks {
+    text-align: center;
+    color: #6c757d; /* Gris */
+    padding: 30px 20px;
+    font-style: italic;
+    background-color: #f8f9fa; /* Fondo ligeramente diferente */
+    border-radius: 8px;
+    border: 1px dashed #dee2e6; /* Borde punteado */
+    margin-top: 20px;
+}
+
+/* --- Ajustes Responsivos (Opcional, añadir si es necesario) --- */
+@media (max-width: 768px) {
+    .task-item {
+        flex-direction: column; /* Apilar contenido y acciones en móvil */
+        align-items: flex-start; /* Alinear todo a la izquierda */
+        padding: 15px;
+    }
+    .task-content {
+        margin-right: 0;
+        margin-bottom: 15px; /* Espacio antes de las acciones */
+    }
+    .task-actions {
+        margin-left: 0;
+        width: 100%; /* Ocupar ancho */
+        justify-content: flex-end; /* Alinear checkbox a la derecha */
+    }
+    main.contenedor {
+        padding: 20px;
+    }
+    main.contenedor h1 {
+        font-size: 24px;
+    }
+    main.contenedor h2 {
+        font-size: 18px;
+    }
+}

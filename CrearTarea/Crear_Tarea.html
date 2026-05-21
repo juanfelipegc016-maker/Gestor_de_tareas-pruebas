@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Crear Tarea</title>
+        <link rel="stylesheet" href="../style.css">
+        <link rel="stylesheet" href="crear_tarea.css">
+    </head>
+    <body class="crear-tarea">
+
+        <header>
+            <div class="content">
+                <div class="menu container">
+                    <a href="../menu_docente.html" class="logo">SAN FRANCISCO DE ASIS</a>
+                    <input type="checkbox" id="menu" />
+                    <label for="menu">
+                        <img src="../img/menu.png" class="menu-icono" alt="Menú">
+                    </label>
+                    <nav class="navbar">
+                        <ul>
+                            <li><a href="../menu_docente.html">Inicio</a></li>
+                            <li><a href="Crear_Tarea.html">Crear Tarea</a></li>
+                            <li><a href="../EditarTarea/Editar_Tarea.html">Editar Tarea</a></li>
+                            <li><a href="../EliminarTarea/Eliminar_Tarea.html">Eliminar Tarea</a></li>
+                            <li><a href="../index.html">Cerrar Sesión</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </header>
+
+        <main> 
+            <div class="form-container">
+                <h2>Crear Nueva Tarea</h2>
+                <hr>
+                <form id="formTarea">
+
+                    <div class="form-group">
+                        <label for="titulo">Título:</label>
+                        <input type="text" id="titulo" name="titulo" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="descripcion">Descripción:</label>
+                        <textarea id="descripcion" name="descripcion" rows="3" required></textarea>
+                     </div>
+
+                    <div class="form-group">
+                        <label for="fechaLimite">Fecha Límite:</label>
+                        <input type="date" id="fechaLimite" name="fechaLimite" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="prioridad">Prioridad:</label>
+                        <select id="prioridad" name="prioridad" required>
+                            <option value="">Selecciona una opción</option>
+                            <option value="Alta">Alta</option>
+                            <option value="Media">Media</option>
+                            <option value="Baja">Baja</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="estado">Estado:</label>
+                        <select id="estado" name="estado" required>
+                            <option value="Pendiente" selected>Pendiente</option>
+                            <option value="En progreso">En progreso</option>
+                            <option value="Completada">Completada</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-guardar">Guardar Tarea</button>
+                </form>
+            </div>
+        </main>
+
+        <div id="mensajeRespuesta" style="text-align: center; margin-top: 15px; padding: 10px;"></div>
+
+        <script>
+            // Espera a que el contenido del DOM esté cargado
+            document.addEventListener('DOMContentLoaded', function() {
+        
+                // Selecciona el formulario y el div de mensajes
+                const form = document.getElementById('formTarea');
+                const mensajeRespuesta = document.getElementById('mensajeRespuesta');
+        
+                // Añade un listener para el evento 'submit'
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault(); // Previene el envío tradicional del formulario
+        
+                    // Obtiene los valores de los campos y quita espacios extra
+                    const titulo = document.getElementById('titulo').value.trim();
+                    const descripcion = document.getElementById('descripcion').value.trim();
+                    const fechaLimite = document.getElementById('fechaLimite').value; // Es tipo 'date', no necesita trim()
+                    const prioridad = document.getElementById('prioridad').value;
+                    const estado = document.getElementById('estado').value;
+        
+                    // Validación básica en el frontend
+                    if (!titulo || !descripcion || !fechaLimite) {
+                        mensajeRespuesta.textContent = "Todos los campos son obligatorios.";
+                        mensajeRespuesta.style.color = 'red';
+                        return; // Detiene la ejecución si falta algo
+                    }
+        
+                    // --- IMPORTANTE: Determinar ID_Docente ---
+                    // Necesitas saber qué docente está creando la tarea.
+                    // Este valor debe venir de una sesión o variable dinámica en tu backend.
+                    const idDocente = 1;  // Esto debería obtenerse de la sesión PHP o una variable de usuario.
+        
+                    // Prepara los datos para enviar al servidor PHP
+                    const datosTarea = {
+                        id_docente: idDocente, // Agrega el ID del docente
+                        titulo: titulo,
+                        descripcion: descripcion,
+                        fecha_limite: fechaLimite,
+                        prioridad: prioridad,
+                        estado: estado,
+                        ID_Docente: idDocente // ¡Este campo ahora se envía!
+                    };
+        
+                    // Muestra un mensaje de "guardando..."
+                    mensajeRespuesta.textContent = 'Guardando tarea...';
+                    mensajeRespuesta.style.color = 'black';
+        
+                    // Envía los datos al script PHP usando fetch
+                    fetch('http://localhost/gestor_tareas/pagina%20web%20final/pagina%20web%20(2)/pagina%20web/CrearTarea/crear_tarea.php', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json' // Indica que enviamos JSON
+                        },
+                        body: JSON.stringify(datosTarea)
+                    })
+                    .then(response => {
+                        // Verifica si la respuesta fue exitosa (status 200-299)
+                        if (!response.ok) {
+                            // Si no fue ok, intenta leer el error como texto
+                            return response.text().then(text => {
+                                throw new Error('Error del servidor: ' + response.status + " " + text);
+                            });
+                        }
+                        // Si fue ok, procesa la respuesta JSON
+                        return response.json();
+                    })
+                    .then(data => {
+                        // Procesa la respuesta JSON del servidor
+                        if (data.success) {
+                            mensajeRespuesta.textContent = '¡Tarea guardada exitosamente en la base de datos!';
+                            mensajeRespuesta.style.color = 'green';
+                            form.reset(); // Limpia el formulario
+                        } else {
+                            // Muestra el error específico devuelto por PHP
+                            mensajeRespuesta.textContent = 'Error al guardar: ' + (data.error || 'Error desconocido.');
+                            mensajeRespuesta.style.color = 'red';
+                        }
+                    })
+                    .catch(error => {
+                        // Maneja errores de red, de JSON inválido, o los lanzados arriba
+                        console.error('Error en la solicitud fetch:', error);
+                        mensajeRespuesta.textContent = 'Error de comunicación con el servidor: ' + error.message;
+                        mensajeRespuesta.style.color = 'red';
+                    });
+                }); // Fin del addEventListener
+            }); // Fin del DOMContentLoaded
+        </script>
+        
+    </body>
+</html>
